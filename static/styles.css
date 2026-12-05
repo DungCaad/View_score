@@ -41,7 +41,7 @@ input:focus { box-shadow: 0 0 0 3px #07365455; }
 .message.error { color: #a92e35; background: #fff0ef; }
 .message.success { color: #087344; background: #e8f7ef; }
 .results { width: 100%; padding: 0 0 28px; }
-.student-summary { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0 0 18px; padding: 18px 22px 5px; color: var(--ink); background: var(--result-panel); border-radius: var(--corner-radius); font-size: 16px; }
+.student-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 32px; margin: 0 0 18px; padding: 14px 22px; color: var(--ink); background: var(--result-panel); border-radius: var(--corner-radius); font-size: 16px; line-height: 1.5; }
 .exam-card { margin: 0 0 18px; padding: 19px 22px 21px; background: var(--result-panel); border: 0; border-radius: var(--corner-radius); }
 .exam-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 13px; }
 .exam-heading h2 { margin: 0; color: var(--icdl-navy); font: 600 19px Manrope, sans-serif; }
@@ -56,7 +56,7 @@ th:last-child, td:last-child { border-right: 0; }
 td.score-passed { color: var(--green); }
 td.score-failed { color: var(--red); }
 .result-cell { font-weight: 600; }
-.fee-notice { margin: 0 0 18px; padding: 6px 22px 19px; color: var(--red); background: var(--result-panel); border: 0; border-radius: var(--corner-radius); font-size: 19px; font-weight: 700; line-height: 1.5; }
+.fee-notice { margin: 0 0 18px; padding: 14px 22px; color: var(--red); background: var(--result-panel); border: 0; border-radius: var(--corner-radius); font-size: 19px; font-weight: 700; line-height: 1.5; }
 .admin-shell { width: min(100%, 1540px); }
 .admin-card { width: min(100%, 520px); margin: auto; padding: 35px; background: #fff; border: 0; border-radius: var(--corner-radius); box-shadow: 0 2px 16px #1532470d; }
 .card-topline { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; color: var(--icdl-blue); font-size: 10px; font-weight: 700; letter-spacing: .13em; }
