@@ -72,6 +72,7 @@ function lookup_(payload) {
   if (!cccd || !sbd || cccd.length > 20 || sbd.length > 32) throw new Error('Vui lòng nhập đúng số CCCD và SBD.');
   const exams = [];
   const passedModules = {};
+  let student = null;
   examSheets_().forEach(function(exam, index) {
     const values = exam.sheet.getDataRange().getDisplayValues();
     if (!values.length) return;
@@ -81,6 +82,8 @@ function lookup_(payload) {
     for (let rowIndex = 1; rowIndex < values.length; rowIndex++) {
       const row = values[rowIndex];
       if (normalizeId_(row[positions.CCCD]) !== cccd || normalizeId_(row[positions.SBD]) !== sbd) continue;
+      const fullName = [row[positions['Họ và đệm']] || '', row[positions['Tên']] || ''].join(' ').trim();
+      student = { fullName: fullName, birthDate: positions['Ngày sinh'] === undefined ? '' : row[positions['Ngày sinh']] || '' };
       let redCount = 0;
       const modules = MODULES.map(function(name) {
         const raw = positions[name] === undefined ? '' : row[positions[name]] || '';
@@ -100,7 +103,7 @@ function lookup_(payload) {
   const failed = latest.modules.filter(function(module) { return !module.passed; }).length;
   const feeMessage = latest.result === 'Fail' && exams.length >= 2 && failed
     ? 'Bạn cần nộp ' + (failed * 500000).toLocaleString('vi-VN') + ' đồng để thi lại ' + failed + ' module còn lại.' : null;
-  return { exams: exams, feeMessage: feeMessage };
+  return { exams: exams, feeMessage: feeMessage, student: student };
 }
 
 function examSheets_() {

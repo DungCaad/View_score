@@ -6,6 +6,16 @@ function showMessage(text, kind = "error") { message.hidden = !text; message.cla
 
 function renderResults(payload) {
   results.replaceChildren();
+  if (payload.student) {
+    const summary = document.createElement("div");
+    summary.className = "student-summary";
+    const fullName = document.createElement("span");
+    fullName.textContent = `Họ và tên: ${payload.student.fullName || ""}`;
+    const birthDate = document.createElement("span");
+    birthDate.textContent = `Ngày sinh: ${payload.student.birthDate || ""}`;
+    summary.append(fullName, birthDate);
+    results.append(summary);
+  }
   payload.exams.forEach((exam) => {
     const card = document.createElement("article"); card.className = "exam-card";
     const heading = document.createElement("div"); heading.className = "exam-heading";
