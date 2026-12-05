@@ -102,7 +102,3 @@ footer a { color: var(--icdl-navy); font-size: 12px; font-weight: 500; letter-sp
   .student-summary { font-size: 14px; }
 }
 
-@media (min-width: 761px) and (min-resolution: 1.25dppx) {
-  body { zoom: .67; }
-  .header-inner, .page-shell, .admin-shell { width: min(120%, 1540px); }
-}
