@@ -15,7 +15,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; color: var(--ink); background: #fff; font-family: 'DM Sans', 'Segoe UI', sans-serif; }
 a { color: inherit; }
-.site-header { width: 100%; background: var(--icdl-blue); }
+.site-header { position: sticky; top: 0; z-index: 1000; width: 100%; background: var(--icdl-blue); }
 .header-inner { width: min(100%, 1540px); min-height: 150px; margin: 0 auto; padding: 16px 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand-logo { display: inline-flex; align-items: center; flex: 0 0 auto; text-decoration: none; }
 .brand-logo img { display: block; width: 200px; max-width: 48vw; height: auto; }
