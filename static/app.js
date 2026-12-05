@@ -31,8 +31,8 @@ function renderResults(payload) {
 }
 
 form.addEventListener("submit", async (event) => {
-  event.preventDefault(); const button = form.querySelector("button"); button.disabled = true; button.querySelector("span").textContent = "Đang tra cứu…"; results.replaceChildren(); showMessage("");
+  event.preventDefault(); const button = form.querySelector("button"); button.disabled = true; button.textContent = "Đang tra cứu…"; results.replaceChildren(); showMessage("");
   try { const data = await window.viewScoreApi.request("lookup", { cccd: form.cccd.value, sbd: form.sbd.value }); renderResults(data); showMessage("Đã tìm thấy kết quả của bạn.", "success"); }
   catch (error) { showMessage(error.message || "Kết nối không thành công. Vui lòng thử lại."); }
-  finally { button.disabled = false; button.querySelector("span").textContent = "Tra cứu kết quả"; }
+  finally { button.disabled = false; button.textContent = "Tra cứu"; }
 });
