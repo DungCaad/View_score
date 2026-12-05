@@ -18,7 +18,7 @@ a { color: inherit; }
 .site-header { width: 100%; background: var(--icdl-blue); }
 .header-inner { width: min(100%, 1540px); min-height: 150px; margin: 0 auto; padding: 16px 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand-logo { display: inline-flex; align-items: center; flex: 0 0 auto; text-decoration: none; }
-.brand-logo img { display: block; width: 242px; max-width: 48vw; height: auto; }
+.brand-logo img { display: block; width: 200px; max-width: 48vw; height: auto; }
 .header-label { color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-align: right; }
 .page-shell { width: min(100%, 1540px); min-height: calc(100vh - 150px); margin: 0 auto; padding: 0 34px 24px; display: flex; flex-direction: column; }
 .lookup-card { width: 100%; margin: 58px auto 24px; padding: 23px 52px 30px; color: #fff; background: var(--icdl-blue); border-radius: 0; }
@@ -74,7 +74,7 @@ footer a { color: var(--icdl-navy); font-size: 12px; font-weight: 500; letter-sp
 
 @media (max-width: 760px) {
   .header-inner { min-height: 120px; padding: 14px 20px; }
-  .brand-logo img { width: 205px; }
+  .brand-logo img { width: 180px; }
   .header-label { max-width: 135px; font-size: 10px; line-height: 1.5; }
   .page-shell { min-height: calc(100vh - 120px); padding: 0 20px 18px; }
   .lookup-card { margin-top: 32px; padding: 20px 23px 24px; }
@@ -90,7 +90,7 @@ footer a { color: var(--icdl-navy); font-size: 12px; font-weight: 500; letter-sp
 }
 @media (max-width: 420px) {
   .header-inner { min-height: 98px; gap: 12px; padding: 12px 14px; }
-  .brand-logo img { width: 168px; }
+  .brand-logo img { width: 150px; }
   .header-label { max-width: 105px; font-size: 8px; }
   .page-shell { min-height: calc(100vh - 98px); padding: 0 12px 14px; }
   .lookup-card { margin-top: 22px; padding: 17px 15px 20px; }
