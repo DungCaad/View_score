@@ -1,31 +1,32 @@
-# View_score — Tra cứu điểm ICDL
+# View_score — tra cứu điểm ICDL trên GitHub Pages
 
-Ứng dụng Flask tra cứu kết quả theo CCCD và SBD, đọc từng sheet kỳ thi từ Google Sheets. Trang quản trị nằm tại `/admin`; trang tra cứu không có nút quản trị.
+Giao diện được phục vụ tĩnh từ GitHub Pages. Google Apps Script trong `gas/Code.gs` xử lý tra cứu và tạo sheet ở phía máy chủ, nên khóa truy cập và toàn bộ bảng điểm không được đưa lên trình duyệt/GitHub.
 
-## Google Sheets
+## Bật trang GitHub Pages
 
-Ứng dụng dùng Google Sheets API ở phía máy chủ. Tạo Google Service Account, bật Google Sheets API trong Google Cloud, rồi chia sẻ bảng tính với địa chỉ email của Service Account với quyền **Editor**. Không đưa tệp khóa JSON lên GitHub.
+1. Trong repo GitHub, mở **Settings → Pages**.
+2. Chọn **Deploy from a branch**, nhánh `main`, thư mục `/ (root)`.
+3. Lưu cấu hình. GitHub Pages sẽ phục vụ `index.html` tại `https://dungcaad.github.io/View_score/` và trang quản trị tại `https://dungcaad.github.io/View_score/admin/`.
 
-Đặt các biến môi trường theo `.env.example`. Có thể cấu hình `GOOGLE_SERVICE_ACCOUNT_FILE` trỏ tới tệp khóa cục bộ; trên dịch vụ hosting, dùng `GOOGLE_SERVICE_ACCOUNT_JSON_B64` với nội dung JSON được mã hóa Base64. Bảng tính mặc định là bảng ICDL đã gắn trong yêu cầu.
+## Kết nối Google Sheets
 
-Sheet đầu tiên tên `Sheet1` được tính là đợt hiện tại. Các kỳ tiếp theo phải có tên `KiThiICDL_NGAY_THANG_NAM`, ví dụ `KiThiICDL_05_12_2026`. Cột tiêu đề cần theo thứ tự của sheet hiện tại: `STT`, `CCCD`, `SBD`, `Họ và đệm`, `Tên`, `Giới tính`, `Ngày sinh`, `CE (%)`, `OE (%)`, `W (%)`, `PP (%)`, `EX (%)`, `Kết quả`, `Số module trượt`.
+1. Mở [script.google.com](https://script.google.com/) bằng tài khoản có quyền chỉnh sửa bảng tính, tạo một Apps Script project.
+2. Sao chép nội dung `gas/Code.gs` vào `Code.gs`. Trong **Project Settings**, bật hiển thị `appsscript.json`, rồi sao chép cấu hình từ `gas/appsscript.json`.
+3. Trong **Project Settings → Script properties**, thêm `ADMIN_PASSWORD` với mật khẩu quản trị mạnh. Có thể đặt `SPREADSHEET_ID` nếu muốn dùng bảng khác; mặc định là bảng điểm đã cung cấp.
+4. Chọn hàm `authorizeSpreadsheetAccess` trong trình soạn thảo, bấm **Run** và cấp quyền đọc/ghi bảng tính.
+5. Chọn **Deploy → New deployment → Web app**. Chọn **Execute as: Me** và quyền truy cập **Anyone** (ẩn danh). Apps Script sẽ cung cấp URL kết thúc bằng `/exec`.
+6. Dán URL đó vào `window.VIEW_SCORE_BACKEND_URL` trong `static/config.js`, commit và push lên `main`.
 
-Trang quản trị `/admin` yêu cầu mật khẩu `ADMIN_PASSWORD` và CAPTCHA phép tính. Sau khi đăng nhập, chọn ngày bắt đầu để tạo sheet theo đúng cú pháp trên với hàng tiêu đề sẵn có.
+> **Lưu ý:** GitHub Pages không chạy Python/Flask và không thể tự giữ bí mật truy cập Google Sheets. Vì vậy giao diện chạy tại GitHub Pages, còn Apps Script là backend Google miễn phí cần triển khai một lần. Không công khai bảng tính hoặc khóa Service Account để thay thế bước này.
 
-## Chạy cục bộ
+## Cách hoạt động
 
-```powershell
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-$env:FLASK_SECRET_KEY = "a-long-random-secret"
-$env:ADMIN_PASSWORD = "a-strong-password"
-$env:GOOGLE_SERVICE_ACCOUNT_FILE = "credentials/service-account.json"
-py app.py
-```
+- Học viên nhập CCCD và SBD; backend chỉ trả lại điểm module, không gửi thông tin cá nhân khác.
+- Module có điểm trên 75% được tính đạt và được giữ đạt ở các kỳ tiếp theo. Kết quả tổng thể là `Pass` khi đủ năm module.
+- Nếu từ đợt 2 trở đi còn module trượt, trang báo lệ phí `500.000 đồng × số module còn lại`.
+- Trang `/View_score/admin/` yêu cầu mật khẩu và CAPTCHA. Phiên quản trị tạm thời hết hạn sau 30 phút.
+- Tạo kỳ thi bằng ngày bắt đầu sẽ tạo sheet `KiThiICDL_NGAY_THANG_NAM` với 14 cột giống sheet hiện tại.
 
-Mở `http://localhost:8000`. Khi triển khai qua HTTPS, đặt `COOKIE_SECURE=true`. Tạo các biến môi trường bí mật trên hosting trước khi mở ứng dụng cho người dùng.
+## Thay đổi giao diện
 
-## Quy tắc kết quả
-
-Module có điểm **trên 75%** được đánh dấu đạt. Module đã đạt ở đợt trước tiếp tục được giữ đạt ở những đợt sau. Kết quả tổng thể là `Pass` khi cả năm module đều đạt. Nếu đợt mới nhất từ đợt 2 vẫn còn module trượt, trang hiển thị khoản lệ phí `500.000 đồng × số module trượt`.
+Các tệp HTML/CSS/JavaScript trong repo được GitHub Pages phục vụ trực tiếp. Đẩy commit lên nhánh `main` để phát hành bản mới.

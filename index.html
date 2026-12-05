@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb"><title>Tra cứu điểm ICDL</title>
+  <link rel="stylesheet" href="/View_score/static/styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <header class="masthead"><a class="brand" href="/View_score/"><span class="brand-mark">V</span><span>TRUNG T&Acirc;M TIN HỌC NGOẠI NGỮ</span></a><span class="masthead-note">CỔNG TRA CỨU KẾT QUẢ</span></header>
+    <section class="hero-grid">
+      <div class="hero-copy"><p class="eyebrow">KẾT QUẢ THI CHỨNG CHỈ</p><h1>Tra cứu điểm<br><span>ICDL của bạn</span></h1><p class="intro">Nhập số CCCD và số báo danh để xem kết quả các đợt thi của bạn.</p><div class="legend"><span class="legend-dot"></span> Trên 75% được tính là đạt module</div></div>
+      <section class="lookup-card" aria-labelledby="lookup-title">
+        <div class="card-topline"><span class="lock-icon">◎</span><span>TRA CỨU AN TOÀN</span></div><h2 id="lookup-title">Thông tin dự thi</h2><p class="card-help">Dùng thông tin trên giấy báo dự thi của bạn.</p>
+        <form id="lookup-form"><label for="cccd">Số căn cước công dân</label><input id="cccd" name="cccd" inputmode="numeric" autocomplete="username" maxlength="20" placeholder="Nhập số CCCD" required><label for="sbd">Số báo danh <span class="label-hint">(mật khẩu)</span></label><input id="sbd" name="sbd" autocomplete="current-password" maxlength="32" placeholder="Nhập số báo danh" required><button class="primary-button" type="submit"><span>Tra cứu kết quả</span><span aria-hidden="true">→</span></button></form>
+        <p class="privacy-note"><span aria-hidden="true">♧</span> Thông tin chỉ được dùng để xác thực kết quả của bạn.</p>
+      </section>
+    </section>
+    <section id="message" class="message" role="status" aria-live="polite" hidden></section><section id="results" class="results" aria-live="polite"></section>
+    <footer><span>TRUNG T&Acirc;M TIN HỌC NGOẠI NGỮ</span><a href="/View_score/admin/">Quản trị viên</a></footer>
+  </main>
+  <iframe name="gas-transport" id="gas-transport" title="Kết nối bảo mật" hidden></iframe>
+  <script src="/View_score/static/config.js"></script><script src="/View_score/static/transport.js" defer></script><script src="/View_score/static/app.js" defer></script>
+</body>
+</html>
