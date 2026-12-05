@@ -25,7 +25,7 @@ function doPost(e) {
 function responseHtml_(requestId, result, origin) {
   const data = JSON.stringify({ channel: 'view-score', requestId: requestId, ...result })
     .replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
-  return '<!doctype html><meta charset="utf-8"><script>parent.postMessage(' + data + ',' + JSON.stringify(origin) + ');</script>';
+  return '<!doctype html><meta charset="utf-8"><script>top.postMessage(' + data + ',' + JSON.stringify(origin) + ');</script>';
 }
 
 function safeMessage_(error) {

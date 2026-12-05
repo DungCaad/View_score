@@ -23,7 +23,7 @@
   };
 
   window.addEventListener("message", (event) => {
-    if (event.source !== frame.contentWindow || !event.data || event.data.channel !== "view-score") return;
+    if (!event.data || event.data.channel !== "view-score") return;
     if (event.origin !== "https://script.google.com" && !event.origin.endsWith(".googleusercontent.com")) return;
     const item = pending.get(event.data.requestId);
     if (!item) return;
