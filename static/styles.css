@@ -15,6 +15,9 @@
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--icdl-blue); font-family: 'DM Sans', 'Segoe UI', sans-serif; }
 a { color: inherit; }
+.site-header { position: sticky; top: 0; z-index: 1000; display: flex; min-height: 104px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; padding: 18px 24px; color: #fff; background: var(--icdl-blue); text-align: center; text-decoration: none; border-bottom: 1px solid #ffffff35; }
+.header-title { font: 700 24px/1.25 Manrope, 'Segoe UI', sans-serif; }
+.header-subtitle { font-size: 14px; font-weight: 500; letter-spacing: .04em; }
 .page-shell { width: min(100%, 1540px); min-height: 100vh; margin: 0 auto; padding: 0 34px 24px; display: flex; flex-direction: column; }
 .lookup-card { width: 100%; margin: 58px auto 24px; padding: 23px 52px 30px; color: #fff; background: var(--icdl-blue); border-radius: 0; }
 .lookup-intro { margin: 0 0 21px; }
@@ -65,6 +68,9 @@ td.score-failed { color: var(--red); }
 [hidden] { display: none !important; }
 
 @media (max-width: 760px) {
+  .site-header { min-height: 88px; gap: 5px; padding: 14px 20px; }
+  .header-title { font-size: 20px; }
+  .header-subtitle { font-size: 12px; }
   .page-shell { min-height: 100vh; padding: 0 20px 18px; }
   .lookup-card { margin-top: 32px; padding: 20px 23px 24px; }
   .lookup-intro h1 { font-size: 22px; }
