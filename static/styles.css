@@ -13,14 +13,9 @@
 }
 
 * { box-sizing: border-box; }
-body { margin: 0; min-height: 100vh; color: var(--ink); background: #fff; font-family: 'DM Sans', 'Segoe UI', sans-serif; }
+body { margin: 0; min-height: 100vh; color: var(--ink); background: var(--icdl-blue); font-family: 'DM Sans', 'Segoe UI', sans-serif; }
 a { color: inherit; }
-.site-header { position: sticky; top: 0; z-index: 1000; width: 100%; background: var(--icdl-blue); }
-.header-inner { width: min(100%, 1540px); min-height: 150px; margin: 0 auto; padding: 16px 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand-logo { display: inline-flex; align-items: center; flex: 0 0 auto; text-decoration: none; }
-.brand-logo img { display: block; width: 200px; max-width: 48vw; height: auto; }
-.header-label { color: #fff; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-align: right; }
-.page-shell { width: min(100%, 1540px); min-height: calc(100vh - 150px); margin: 0 auto; padding: 0 34px 24px; display: flex; flex-direction: column; }
+.page-shell { width: min(100%, 1540px); min-height: 100vh; margin: 0 auto; padding: 0 34px 24px; display: flex; flex-direction: column; }
 .lookup-card { width: 100%; margin: 58px auto 24px; padding: 23px 52px 30px; color: #fff; background: var(--icdl-blue); border-radius: 0; }
 .lookup-intro { margin: 0 0 21px; }
 .lookup-intro .eyebrow { margin: 0 0 7px; color: #d9f3ff; font-size: 11px; font-weight: 700; letter-spacing: .14em; }
@@ -55,9 +50,7 @@ td.score-passed { color: var(--green); }
 td.score-failed { color: var(--red); }
 .result-cell { font-weight: 600; }
 .fee-notice { margin: -18px 0 18px; padding: 6px 22px 19px; color: var(--red); background: var(--result-panel); border: 0; font-size: 19px; font-weight: 700; line-height: 1.5; }
-footer { min-height: 48px; margin-top: auto; display: flex; align-items: center; justify-content: space-between; color: #8496a3; font-size: 10px; font-weight: 600; letter-spacing: .12em; }
-footer a { color: var(--icdl-navy); font-size: 12px; font-weight: 500; letter-spacing: 0; text-decoration: none; }
-.admin-shell { width: min(100%, 1540px); min-height: calc(100vh - 150px); }
+.admin-shell { width: min(100%, 1540px); min-height: 100vh; }
 .admin-card { width: min(100%, 520px); margin: auto; padding: 35px; background: #f2f5f7; border-top: 7px solid var(--icdl-blue); }
 .card-topline { display: flex; align-items: center; gap: 8px; margin-bottom: 20px; color: var(--icdl-blue); font-size: 10px; font-weight: 700; letter-spacing: .13em; }
 .lock-icon { font-size: 14px; }
@@ -69,14 +62,10 @@ footer a { color: var(--icdl-navy); font-size: 12px; font-weight: 500; letter-sp
 .admin-card .message { margin: 18px 0 0; }
 .admin-card .message.error { color: #a92e35; }
 .text-button { margin-top: 15px; padding: 5px 0; border: 0; color: var(--icdl-navy); background: none; font: inherit; font-size: 12px; cursor: pointer; }
-.back-link { color: #fff; font-size: 13px; text-decoration: none; }
 [hidden] { display: none !important; }
 
 @media (max-width: 760px) {
-  .header-inner { min-height: 120px; padding: 14px 20px; }
-  .brand-logo img { width: 180px; }
-  .header-label { max-width: 135px; font-size: 10px; line-height: 1.5; }
-  .page-shell { min-height: calc(100vh - 120px); padding: 0 20px 18px; }
+  .page-shell { min-height: 100vh; padding: 0 20px 18px; }
   .lookup-card { margin-top: 32px; padding: 20px 23px 24px; }
   .lookup-intro h1 { font-size: 22px; }
   .form-actions { align-items: stretch; flex-direction: column; gap: 14px; }
@@ -89,10 +78,7 @@ footer a { color: var(--icdl-navy); font-size: 12px; font-weight: 500; letter-sp
   .fee-notice { font-size: 16px; }
 }
 @media (max-width: 420px) {
-  .header-inner { min-height: 98px; gap: 12px; padding: 12px 14px; }
-  .brand-logo img { width: 150px; }
-  .header-label { max-width: 105px; font-size: 8px; }
-  .page-shell { min-height: calc(100vh - 98px); padding: 0 12px 14px; }
+  .page-shell { min-height: 100vh; padding: 0 12px 14px; }
   .lookup-card { margin-top: 22px; padding: 17px 15px 20px; }
   .lookup-intro .eyebrow { font-size: 9px; }
   .lookup-intro h1 { font-size: 20px; }
