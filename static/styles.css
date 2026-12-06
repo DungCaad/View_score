@@ -66,6 +66,7 @@ td.score-failed { color: var(--red); }
 .card-help { margin: 0 0 23px; color: var(--muted); font-size: 13px; line-height: 1.6; }
 .admin-card label { color: var(--ink); font-size: 13px; font-weight: 600; }
 .admin-card input { height: 48px; margin-bottom: 18px; border: 1px solid #adbdc9; }
+.recaptcha-container { min-height: 78px; margin: 0 0 8px; }
 .admin-card .primary-button { width: 100%; min-width: 0; min-height: 53px; margin-top: 2px; font-size: 16px; }
 .admin-card .message { margin: 18px 0 0; }
 .admin-card .message.error { color: #a92e35; }

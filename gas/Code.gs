@@ -12,8 +12,7 @@ function doPost(e) {
   try {
     const payload = JSON.parse(String((e.parameter && e.parameter.payload) || '{}'));
     const action = String((e.parameter && e.parameter.action) || '');
-    if (action === 'captcha') result = { ok: true, data: createCaptcha_() };
-    else if (action === 'lookup') result = { ok: true, data: lookup_(payload) };
+    if (action === 'lookup') result = { ok: true, data: lookup_(payload) };
     else if (action === 'login') result = { ok: true, data: login_(payload) };
     else if (action === 'createExam') result = { ok: true, data: createExam_(payload) };
     else throw new Error('Yêu cầu không hợp lệ.');
@@ -33,25 +32,30 @@ function safeMessage_(error) {
   return message.length > 180 ? 'Không thể hoàn tất yêu cầu. Vui lòng thử lại.' : message;
 }
 
-function createCaptcha_() {
-  const a = Math.floor(Math.random() * 8) + 2;
-  const b = Math.floor(Math.random() * 8) + 2;
-  const challengeId = Utilities.getUuid();
-  CacheService.getScriptCache().put('captcha:' + challengeId, String(a + b), 300);
-  return { challengeId: challengeId, question: a + ' + ' + b + ' = ?' };
-}
-
 function login_(payload) {
-  const cache = CacheService.getScriptCache();
-  const key = 'captcha:' + String(payload.challengeId || '');
-  const expected = cache.get(key);
-  cache.remove(key);
-  if (!expected || expected !== String(payload.captcha || '').trim()) throw new Error('Mã CAPTCHA chưa đúng.');
+  verifyRecaptcha_(String(payload.recaptchaToken || ''));
   const password = adminPassword_();
   if (!constantTimeEqual_(String(payload.password || ''), password)) throw new Error('Mật khẩu chưa đúng.');
   const token = Utilities.getUuid() + Utilities.getUuid();
   cache.put('admin:' + token, '1', 1800);
   return { token: token };
+}
+
+function verifyRecaptcha_(token) {
+  if (!token || token.length > 4096) throw new Error('Vui lòng xác minh reCAPTCHA.');
+  const response = UrlFetchApp.fetch('https://call-backend.0116476089dung.workers.dev/verify-captcha', {
+    method: 'post',
+    contentType: 'application/json',
+    headers: { Origin: PAGE_ORIGIN },
+    payload: JSON.stringify({ token: token }),
+    muteHttpExceptions: true
+  });
+  let verification;
+  try { verification = JSON.parse(response.getContentText()); }
+  catch (error) { throw new Error('Không thể xác minh reCAPTCHA. Vui lòng thử lại.'); }
+  if (response.getResponseCode() !== 200 || !verification.success) {
+    throw new Error('Xác minh reCAPTCHA thất bại. Vui lòng thử lại.');
+  }
 }
 
 function adminPassword_() {
@@ -160,3 +164,6 @@ function parsePercent_(value) {
 
 // Run once in the Apps Script editor to grant this script access to the workbook.
 function authorizeSpreadsheetAccess() { SpreadsheetApp.openById(SPREADSHEET_ID).getSheets(); }
+
+// Run once from the Apps Script editor to authorize UrlFetchApp for CAPTCHA verification.
+function authorizeExternalRequest() { UrlFetchApp.fetch('https://www.google.com/robots.txt'); }
