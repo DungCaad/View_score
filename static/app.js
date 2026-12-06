@@ -20,12 +20,12 @@ function renderResults(payload) {
     const card = document.createElement("article"); card.className = "exam-card";
     const heading = document.createElement("div"); heading.className = "exam-heading";
     const title = document.createElement("h2"); title.textContent = exam.label;
-    const status = document.createElement("span"); status.className = `status-pill ${exam.result === "Pass" ? "passed" : "failed"}`; status.textContent = exam.result; heading.append(title, status);
+    const status = document.createElement("span"); status.className = `status-pill ${exam.result === "Pass" ? "passed" : "failed"}`; status.textContent = exam.result === "Pass" ? "Đạt" : "Trượt"; heading.append(title, status);
     const table = document.createElement("table"); const head = document.createElement("thead"); const headerRow = document.createElement("tr");
     [...exam.modules.map((module) => module.name), "Kết quả"].forEach((name) => { const th = document.createElement("th"); th.textContent = name; headerRow.append(th); }); head.append(headerRow);
     const body = document.createElement("tbody"); const row = document.createElement("tr");
     exam.modules.forEach((module) => { const td = document.createElement("td"); td.className = module.passed ? "score-passed" : "score-failed"; td.textContent = module.score || (module.passed ? "Đạt" : "—"); row.append(td); });
-    const result = document.createElement("td"); result.className = `${exam.result === "Pass" ? "score-passed" : "score-failed"} result-cell`; result.textContent = exam.result; row.append(result); body.append(row); table.append(head, body); card.append(heading, table); results.append(card);
+    const result = document.createElement("td"); result.className = `${exam.result === "Pass" ? "score-passed" : "score-failed"} result-cell`; result.textContent = exam.result === "Pass" ? "Đạt" : "Trượt"; row.append(result); body.append(row); table.append(head, body); card.append(heading, table); results.append(card);
   });
   if (payload.feeMessage) { const notice = document.createElement("div"); notice.className = "fee-notice"; notice.textContent = payload.feeMessage; results.append(notice); }
 }

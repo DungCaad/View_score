@@ -48,7 +48,7 @@ input:focus { box-shadow: 0 0 0 3px #07365455; }
 .status-pill { padding: 5px 12px; border-radius: var(--corner-radius); font-size: 14px; font-weight: 700; }
 .status-pill.passed { color: #087344; background: #e8f7ef; }
 .status-pill.failed { color: #b93137; background: #fff0ef; }
-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; border: 1px solid var(--icdl-navy); border-radius: var(--corner-radius); overflow: hidden; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; border: 1px solid var(--icdl-navy); border-radius: 0; overflow: hidden; }
 th { padding: 11px 5px; border: 0; border-right: 1px solid var(--icdl-navy); color: #fff; background: var(--icdl-navy); font-size: 16px; font-weight: 500; }
 td { padding: 12px 4px; border: 0; border-top: 1px solid #435866; border-right: 1px solid #435866; color: var(--ink); background: #fff; text-align: center; font-size: 17px; font-weight: 500; }
 th:last-child, td:last-child { width: 15%; }
