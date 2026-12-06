@@ -47,12 +47,52 @@ function login_(payload) {
   const expected = cache.get(key);
   cache.remove(key);
   if (!expected || expected !== String(payload.captcha || '').trim()) throw new Error('Mã CAPTCHA chưa đúng.');
-  const password = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSWORD');
-  if (!password) throw new Error('Chưa cấu hình mật khẩu quản trị trong Apps Script Properties.');
+  const password = adminPassword_();
   if (!constantTimeEqual_(String(payload.password || ''), password)) throw new Error('Mật khẩu chưa đúng.');
   const token = Utilities.getUuid() + Utilities.getUuid();
   cache.put('admin:' + token, '1', 1800);
   return { token: token };
+}
+
+function adminPassword_() {
+  const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
+  const sheet = spreadsheet.getSheetByName('Quantri');
+  const sheetPassword = sheet ? String(sheet.getRange('B2').getDisplayValue() || '') : '';
+  if (sheetPassword.trim()) return sheetPassword;
+
+  // Keep the existing deployment usable until setupAdminPasswordSheet() is run.
+  const legacyPassword = PropertiesService.getScriptProperties().getProperty('ADMIN_PASSWORD');
+  if (legacyPassword) return legacyPassword;
+  throw new Error('Chưa có mật khẩu quản trị. Hãy chạy setupAdminPasswordSheet() trong Apps Script.');
+}
+
+// Run once in the Apps Script editor to move the existing password into Quantri!B2.
+// This function never logs or returns the password.
+function setupAdminPasswordSheet() {
+  const spreadsheet = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sheet = spreadsheet.getSheetByName('Quantri');
+  if (!sheet) sheet = spreadsheet.insertSheet('Quantri');
+
+  const properties = PropertiesService.getScriptProperties();
+  const legacyPassword = properties.getProperty('ADMIN_PASSWORD');
+  const passwordCell = sheet.getRange('B2');
+  passwordCell.setNumberFormat('@');
+  const sheetPassword = String(passwordCell.getDisplayValue() || '');
+
+  if (legacyPassword && sheetPassword && !constantTimeEqual_(legacyPassword, sheetPassword)) {
+    throw new Error('Quantri!B2 đã có giá trị khác. Không ghi đè mật khẩu hiện có.');
+  }
+  if (!sheetPassword && legacyPassword) {
+    passwordCell.setValue(legacyPassword);
+  } else if (!sheetPassword) {
+    throw new Error('Chưa có mật khẩu cũ. Hãy nhập mật khẩu vào Quantri!B2 trước.');
+  }
+
+  if (sheet.getRange('A1').isBlank()) sheet.getRange('A1').setValue('Cấu hình');
+  if (sheet.getRange('B1').isBlank()) sheet.getRange('B1').setValue('Giá trị');
+  if (sheet.getRange('A2').isBlank()) sheet.getRange('A2').setValue('ADMIN_PASSWORD');
+  properties.deleteProperty('ADMIN_PASSWORD');
+  return 'Đã cấu hình mật khẩu quản trị trong sheet Quantri.';
 }
 
 function constantTimeEqual_(a, b) {
